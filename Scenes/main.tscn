@@ -1,0 +1,213 @@
+[gd_scene load_steps=15 format=3 uid="uid://hsn80tabo1so"]
+
+[ext_resource type="Script" uid="uid://c85f1win35gv1" path="res://Scripts/Managers/MainManager.cs" id="1_jjgbg"]
+[ext_resource type="Texture2D" uid="uid://c4t8hgt2uv1vc" path="res://Assets/bg1.png" id="2_bo1nx"]
+[ext_resource type="Texture2D" uid="uid://c0wl5vewbre7l" path="res://Assets/bg1_1080.jpg" id="3_8gbba"]
+[ext_resource type="Texture2D" uid="uid://bu57xx85e7j6n" path="res://Assets/happy1.png" id="4_jjvhh"]
+[ext_resource type="Shader" uid="uid://g6rttu0f12g0" path="res://Resources/blur.gdshader" id="5_21xkr"]
+[ext_resource type="Script" uid="uid://uf87gjstojlu" path="res://Scripts/Scenes/DialogPanel.cs" id="5_kry3j"]
+[ext_resource type="Script" uid="uid://loik3fn4pw7g" path="res://Scripts/Scenes/OptPanel.cs" id="7_6bp64"]
+[ext_resource type="Script" uid="uid://bchnkpyuvcwhi" path="res://Scenes/toggle_dev_button.gd" id="8_344ge"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6bp64"]
+shader = ExtResource("5_21xkr")
+shader_parameter/lod = 2.895
+shader_parameter/tint_color = Color(0.265361, 0.265361, 0.265361, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kry3j"]
+bg_color = Color(0, 0, 0, 0.756863)
+
+[sub_resource type="LabelSettings" id="LabelSettings_kry3j"]
+font_size = 36
+
+[sub_resource type="LabelSettings" id="LabelSettings_21xkr"]
+font_size = 24
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_344ge"]
+shader = ExtResource("5_21xkr")
+shader_parameter/lod = 5.0
+shader_parameter/tint_color = Color(0.214703, 0.214703, 0.214703, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ynf5e"]
+font_size = 32
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_jjgbg")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Bg1" type="Sprite2D" parent="CanvasLayer"]
+visible = false
+position = Vector2(555.45, 317.4)
+scale = Vector2(0.20612, 0.20612)
+texture = ExtResource("2_bo1nx")
+
+[node name="Bg11080" type="Sprite2D" parent="CanvasLayer"]
+position = Vector2(971.889, 543.5)
+scale = Vector2(1.01759, 1.01759)
+texture = ExtResource("3_8gbba")
+
+[node name="White毛" type="Sprite2D" parent="CanvasLayer"]
+position = Vector2(984, 684)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_jjvhh")
+
+[node name="Panel" type="Panel" parent="CanvasLayer"]
+z_index = 1
+material = SubResource("ShaderMaterial_6bp64")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 62.0
+offset_top = 759.0
+offset_right = -62.0
+offset_bottom = -37.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(0, 284)
+theme_override_styles/panel = SubResource("StyleBoxFlat_kry3j")
+script = ExtResource("5_kry3j")
+
+[node name="Title" type="Label" parent="CanvasLayer"]
+z_index = 1
+offset_left = 93.0
+offset_top = 779.0
+offset_right = 165.0
+offset_bottom = 829.0
+text = "白毛"
+label_settings = SubResource("LabelSettings_kry3j")
+
+[node name="Content" type="Label" parent="CanvasLayer"]
+z_index = 1
+offset_left = 95.0
+offset_top = 839.0
+offset_right = 1826.0
+offset_bottom = 1021.0
+text = "Example"
+label_settings = SubResource("LabelSettings_21xkr")
+autowrap_mode = 3
+justification_flags = 171
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+z_index = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LineEdit" type="LineEdit" parent="CanvasLayer/Control"]
+z_index = 1
+layout_mode = 0
+offset_left = 70.0
+offset_top = 996.0
+offset_right = 1848.0
+offset_bottom = 1035.0
+theme_override_font_sizes/font_size = 24
+
+[node name="OptButton" type="Button" parent="CanvasLayer"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -19.0
+offset_top = -17.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "OPT"
+
+[node name="OptPanel" type="Panel" parent="CanvasLayer" node_paths=PackedStringArray("ApiPointInput", "KeyInput", "PromptInput", "ClearButton", "ResetPromptButton")]
+material = SubResource("ShaderMaterial_344ge")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1211.0
+offset_top = 430.0
+offset_right = -61.0
+offset_bottom = -334.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("7_6bp64")
+ApiPointInput = NodePath("VBoxContainer/HBoxContainer/LineEdit")
+KeyInput = NodePath("VBoxContainer/HBoxContainer2/LineEdit")
+PromptInput = NodePath("VBoxContainer/HBoxContainer2/TextEdit")
+ClearButton = NodePath("VBoxContainer/HBoxContainer2/ClearButton")
+ResetPromptButton = NodePath("VBoxContainer/HBoxContainer2/ResetPromptButton")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/OptPanel"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 428.0
+offset_bottom = 96.0
+
+[node name="Label" type="Label" parent="CanvasLayer/OptPanel/VBoxContainer"]
+layout_mode = 2
+text = "选项"
+label_settings = SubResource("LabelSettings_ynf5e")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/OptPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/OptPanel/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "API Endpoint"
+
+[node name="LineEdit" type="LineEdit" parent="CanvasLayer/OptPanel/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(508.98, 0)
+layout_mode = 2
+placeholder_text = "https://api.siliconflow.cn/v1/chat/completions"
+clear_button_enabled = true
+
+[node name="HBoxContainer2" type="Control" parent="CanvasLayer/OptPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/OptPanel/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+offset_top = 4.0
+offset_right = 29.0
+offset_bottom = 27.0
+text = "Key"
+
+[node name="LineEdit" type="LineEdit" parent="CanvasLayer/OptPanel/VBoxContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(508.98, 0)
+layout_mode = 2
+offset_left = 104.0
+offset_right = 612.98
+offset_bottom = 31.0
+placeholder_text = "sk-xxx"
+clear_button_enabled = true
+
+[node name="ToggleDevButton" type="Button" parent="CanvasLayer/OptPanel/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+offset_top = 164.0
+offset_right = 130.0
+offset_bottom = 202.0
+text = "DEV CONSOLE"
+script = ExtResource("8_344ge")
+
+[node name="TextEdit" type="TextEdit" parent="CanvasLayer/OptPanel/VBoxContainer/HBoxContainer2"]
+layout_mode = 0
+offset_top = 39.0
+offset_right = 614.0
+offset_bottom = 160.0
+placeholder_text = "你是一个一个猫娘"
+
+[node name="ResetPromptButton" type="Button" parent="CanvasLayer/OptPanel/VBoxContainer/HBoxContainer2"]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 164.0
+offset_right = 262.0
+offset_bottom = 202.0
+text = "ResetPrompt"
+
+[node name="ClearButton" type="Button" parent="CanvasLayer/OptPanel/VBoxContainer/HBoxContainer2"]
+offset_left = 269.0
+offset_top = 164.0
+offset_right = 341.0
+offset_bottom = 202.0
+text = "Clear"
+
+[connection signal="pressed" from="CanvasLayer/OptPanel/VBoxContainer/HBoxContainer2/ToggleDevButton" to="CanvasLayer/OptPanel/VBoxContainer/HBoxContainer2/ToggleDevButton" method="_on_pressed"]
